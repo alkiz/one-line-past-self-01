@@ -27,6 +27,12 @@ if (trimmed.length === 0 || trimmed.length > 280) {
 if (LINE.includes("\n")) {
   throw new Error("entry must be exactly one line");
 }
+// The brief rewards specificity over generic advice: the line must carry
+// at least one concrete number (a price, a time, a count), or it is not
+// the line this entry claims to be.
+if (!/\d/.test(LINE)) {
+  throw new Error("entry line must name at least one specific number");
+}
 
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
